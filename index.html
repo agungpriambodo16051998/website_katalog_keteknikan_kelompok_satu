@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Konsep Keteknikan untuk Peradaban</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#beranda">
+        <span class="brand-mark">K</span>
+        <span>Keteknikan &amp; Peradaban</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#beranda">Beranda</a>
+        <a href="#katalog">Katalog 8 Pilar</a>
+        <a href="#siklus">Siklus &amp; Evolusi</a>
+        <a href="#matriks">Matriks SDGs</a>
+        <a href="#etika">Etika &amp; Glosarium</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="openSavedBtn" type="button" title="Lihat pilar tersimpan">
+          Simpan <span class="badge-count" id="bookmarkCount">0</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button">Gelap</button>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" type="button">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-kicker">Tugas Mata Kuliah &bull; 2 SKS &bull; Website Interaktif</span>
+          <h1>Katalog Konsep Keteknikan untuk Peradaban</h1>
+          <p class="justify">Eksplorasi interaktif delapan pilar rekayasa lintas disiplin yang menopang kehidupan modern&mdash;mulai dari infrastruktur air bersih, energi terbarukan, kecerdasan buatan, hingga logistik cerdas&mdash;lengkap dengan dampak sosial, etika profesi, dan glosarium.</p>
+
+          <div class="hero-cta-row">
+            <a href="#katalog" class="btn btn-accent">Jelajahi Katalog</a>
+            <button class="btn btn-outline-light" id="editMetaBtn" type="button">Edit Identitas</button>
+            <button class="btn btn-outline-light" id="printBtn" type="button">Cetak Katalog</button>
+          </div>
+
+          <div class="student-meta-strip" style="flex-direction:column;gap:6px;">
+            <div><strong>Penyusun:</strong> <span id="metaNama">Kelompok 1</span> &bull; <strong>Prodi:</strong> <span id="metaProdi">Teknik Informatika</span></div>
+            <div><strong>Dosen Pengampu:</strong> <span id="metaDosen">DUTA ARIEF CHRISTANTO, S.Kom., M.Kom.</span></div>
+            <div style="font-size:0.78rem;line-height:1.45;color:#d8e7ee;">
+              FAHRIANA MILSAATMAJA (260703035) &bull; ILHAM DIMAS SETYAWAN (260703030) &bull; OKTANI (260703028) &bull; OSCAR ANGGORO WANGSA (260703024) &bull; SAFRUDIN (260703026)
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <img src="assets/cover_hero.jpg" alt="Ilustrasi evolusi keteknikan untuk peradaban">
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">04</div><div class="hero-stat-lbl">Kategori Utama</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">08</div><div class="hero-stat-lbl">Pilar Rekayasa</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">06</div><div class="hero-stat-lbl">Tahap Desain</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">10</div><div class="hero-stat-lbl">Istilah Glosarium</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG 8 PILAR -->
+  <section class="band" id="katalog">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">Bagian 01 &bull; Eksplorasi Utama</span>
+        <h2>Katalog 8 Pilar Inovasi Keteknikan</h2>
+        <p class="justify">Pilih kategori atau gunakan kolom pencarian untuk menelusuri konsep rekayasa, contoh inovasi nyata, dampak bagi peradaban, serta tantangan etika pada setiap pilar. Klik <strong>Lihat Detail</strong> untuk membaca uraian lengkap.</p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-pills" id="filterPills">
+          <button class="pill-btn active" data-cat="ALL" type="button">Semua (8)</button>
+          <button class="pill-btn" data-cat="A" type="button">A: Infrastruktur &amp; Air</button>
+          <button class="pill-btn" data-cat="B" type="button">B: Energi &amp; Lingkungan</button>
+          <button class="pill-btn" data-cat="C" type="button">C: Teknologi Informasi</button>
+          <button class="pill-btn" data-cat="D" type="button">D: Kesehatan &amp; Logistik</button>
+          <button class="pill-btn" data-cat="SAVED" type="button">Tersimpan</button>
+        </div>
+        <input type="search" id="searchCatalog" class="search-input" placeholder="Cari pilar, teknologi, atau SDG...">
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <!-- SIKLUS DESAIN & EVOLUSI -->
+  <section class="band alt" id="siklus">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">Bagian 02 &bull; Metodologi &amp; Sejarah</span>
+        <h2>Siklus Desain Rekayasa &amp; Evolusi Industri</h2>
+        <p class="justify">Klik salah satu dari enam tahapan di bawah ini untuk melihat peran setiap langkah dalam merancang solusi keteknikan yang aman, terukur, dan bertanggung jawab secara etis.</p>
+      </div>
+
+      <div class="cycle-tabs" id="cycleTabs"></div>
+      <div class="cycle-panel" id="cyclePanel"></div>
+
+      <div class="timeline-grid">
+        <div class="tl-box">
+          <div class="tl-era">Industri 1.0</div>
+          <div class="tl-title">Mekanisasi &amp; Uap</div>
+          <p class="justify">Mesin uap menggantikan tenaga otot menjadi tenaga mekanis, mendorong urbanisasi dan pertumbuhan manufaktur awal.</p>
+        </div>
+        <div class="tl-box">
+          <div class="tl-era">Industri 2.0</div>
+          <div class="tl-title">Listrik &amp; Massal</div>
+          <p class="justify">Elektrifikasi, lini perakitan, dan telekomunikasi awal memperluas ketersediaan barang serta mobilitas lintas wilayah.</p>
+        </div>
+        <div class="tl-box">
+          <div class="tl-era">Industri 3.0</div>
+          <div class="tl-title">Digital &amp; Otomasi</div>
+          <p class="justify">Komputer, semikonduktor, dan jaringan internet menyatukan komunikasi global serta mempercepat pemrosesan data.</p>
+        </div>
+        <div class="tl-box">
+          <div class="tl-era">Industri 4.0 &ndash; 5.0</div>
+          <div class="tl-title">AI &amp; Human-Centric</div>
+          <p class="justify">Sistem siber-fisik, kecerdasan buatan, dan energi bersih menuntut rekayasa yang berpusat pada manusia serta bumi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATRIKS SDGS -->
+  <section class="band" id="matriks">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">Bagian 03 &bull; Sintesis Lintas Pilar</span>
+        <h2>Matriks Komparatif &amp; Pemetaan SDGs</h2>
+        <p class="justify">Perbandingan menyeluruh kedelapan pilar rekayasa dalam satu tabel ringkas untuk meninjau kontribusi terhadap peradaban, risiko etika utama, dan keterkaitannya dengan Tujuan Pembangunan Berkelanjutan (SDGs).</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Pilar Inovasi</th>
+              <th>Kategori</th>
+              <th>Dampak bagi Peradaban</th>
+              <th>Tantangan Etika</th>
+              <th>SDGs</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETIKA & GLOSARIUM -->
+  <section class="band alt" id="etika">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">Bagian 04 &bull; Tanggung Jawab Profesional</span>
+        <h2>Etika Profesi Insinyur &amp; Glosarium Istilah</h2>
+        <p class="justify">Penguasaan keterampilan teknis yang tinggi harus selalu dikendalikan oleh prinsip moral, kejujuran data, dan keberlanjutan lingkungan.</p>
+      </div>
+
+      <div class="ethics-grid">
+        <div class="ethics-card">
+          <div class="en">01</div>
+          <h3>Mengutamakan Keselamatan Publik</h3>
+          <p class="justify">Keselamatan, kesehatan, dan kesejahteraan masyarakat wajib ditempatkan sebagai prioritas tertinggi di atas target biaya maupun tenggat proyek.</p>
+        </div>
+        <div class="ethics-card alt">
+          <div class="en">02</div>
+          <h3>Integritas &amp; Kejujuran Teknis</h3>
+          <p class="justify">Insinyur berkewajiban melaporkan data pengukuran, hasil uji, serta keterbatasan sistem secara jujur tanpa memanipulasi angka atau risiko.</p>
+        </div>
+        <div class="ethics-card alt">
+          <div class="en">03</div>
+          <h3>Keberlanjutan Lingkungan</h3>
+          <p class="justify">Setiap keputusan desain perlu mempertimbangkan siklus hidup material, efisiensi energi, dan pencegahan pencemaran ekosistem jangka panjang.</p>
+        </div>
+        <div class="ethics-card">
+          <div class="en">04</div>
+          <h3>Keadilan Sosial &amp; Kolaborasi</h3>
+          <p class="justify">Inovasi teknologi harus dapat diakses secara adil, menghormati hak privasi pengguna, serta dikembangkan melalui kolaborasi lintas disiplin.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar" style="margin-top:26px;margin-bottom:10px;">
+        <h3 style="font-family:Georgia,serif;color:var(--primary);margin:0;">Glosarium Istilah Keteknikan</h3>
+        <input type="search" id="searchGlossary" class="search-input" placeholder="Cari istilah glosarium...">
+      </div>
+      <div class="glossary-grid" id="glossaryGrid"></div>
+
+      <div class="reflection-card">
+        <h3>Refleksi Mahasiswa: Arah Rekayasa untuk Peradaban</h3>
+        <p class="justify">Kemajuan peradaban tidak hanya diukur dari kecanggihan teknologi yang dibangun, melainkan dari seberapa besar manfaatnya dalam menghadirkan kehidupan yang aman, adil, dan lestari. Sebagai mahasiswa teknik, bekal pemrograman, analisis, maupun perancangan sistem perlu selalu berjalan beriringan dengan kepekaan sosial dan integritas etika profesi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Konsep Keteknikan untuk Peradaban</strong></div>
+      <div id="footerStudent">Kelompok 1 &mdash; Dosen: DUTA ARIEF CHRISTANTO, S.Kom., M.Kom.</div>
+    </div>
+  </footer>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="detailTitle">Detail Pilar</h3>
+        <button class="modal-close" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- EDIT STUDENT META MODAL -->
+  <div class="modal-backdrop" id="metaModal">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-head">
+        <h3>Edit Identitas Mahasiswa</h3>
+        <button class="modal-close" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="metaForm">
+          <div class="form-group">
+            <label for="inNama">Nama / Kelompok</label>
+            <input id="inNama" type="text" required>
+          </div>
+          <div class="form-group">
+            <label for="inNim">Daftar NIM Anggota</label>
+            <input id="inNim" type="text" required>
+          </div>
+          <div class="form-group">
+            <label for="inProdi">Program Studi</label>
+            <input id="inProdi" type="text" required>
+          </div>
+          <div class="form-group">
+            <label for="inKampus">Dosen Pengampu</label>
+            <input id="inKampus" type="text" required>
+          </div>
+          <button type="submit" class="btn btn-accent" style="width:100%;">Simpan Perubahan</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
